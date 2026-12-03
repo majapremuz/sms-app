@@ -1,0 +1,218 @@
+
+<ion-content class="ion-padding">
+
+  <!-- MEDIPED CONNECTION STATUS -->
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="server-outline"></ion-icon>
+        Mediped SMS Gateway
+      </ion-card-title>
+      <ion-card-subtitle>
+        Status komunikacije sa sustavom
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item lines="none">
+        <ion-icon
+          slot="start"
+          name="ellipse"
+          [color]="medipedConnected ? 'success' : 'warning'">
+        </ion-icon>
+
+        <ion-label>
+          <h2>{{ medipedStatus }}</h2>
+          <p *ngIf="lastCheckAt">
+            Zadnja provjera:
+            {{ lastCheckAt | date:'dd.MM.yyyy HH:mm:ss' }}
+          </p>
+          <p *ngIf="!lastCheckAt">
+            Čeka se povezivanje...
+          </p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none" *ngIf="pendingReportCount > 0">
+        <ion-icon
+          slot="start"
+          name="cloud-upload-outline"
+          color="warning">
+        </ion-icon>
+        <ion-label>
+          Čeka slanje rezultata: {{ pendingReportCount }}
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none" *ngIf="pendingInboundCount > 0">
+        <ion-icon
+          slot="start"
+          name="mail-unread-outline"
+          color="warning">
+        </ion-icon>
+        <ion-label>
+          Čeka prosljeđivanje odgovora: {{ pendingInboundCount }}
+        </ion-label>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- ACTIVITY OVERVIEW -->
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Pregled aktivnosti</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-grid>
+        <ion-row>
+
+          <ion-col size="6">
+            <div class="stat-box">
+              <ion-icon
+                name="send-outline"
+                color="success">
+              </ion-icon>
+              <h2>{{ sentCount }}</h2>
+              <p>Poslano</p>
+            </div>
+          </ion-col>
+
+          <ion-col size="6">
+            <div class="stat-box">
+              <ion-icon
+                name="alert-circle-outline"
+                color="danger">
+              </ion-icon>
+              <h2>{{ failedCount }}</h2>
+              <p>Neuspjelo</p>
+            </div>
+          </ion-col>
+
+          <ion-col size="6">
+            <div class="stat-box">
+              <ion-icon
+                name="mail-outline"
+                color="primary">
+              </ion-icon>
+              <h2>{{ receivedCount }}</h2>
+              <p>Primljeno</p>
+            </div>
+          </ion-col>
+
+          <ion-col size="6">
+            <div class="stat-box">
+              <ion-icon
+                name="checkmark-circle-outline"
+                color="success">
+              </ion-icon>
+              <h2>{{ forwardedCount }}</h2>
+              <p>Proslijeđeno</p>
+            </div>
+          </ion-col>
+
+        </ion-row>
+      </ion-grid>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- MANUAL SMS TESTING -->
+
+  <ion-card *ngIf="showTestTools">
+    <ion-card-header>
+      <ion-card-title>Ručno slanje SMS-a</ion-card-title>
+      <ion-card-subtitle>
+        Testiranje slanja putem SIM kartice
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-input
+        label="Broj telefona"
+        label-placement="stacked"
+        placeholder="+385..."
+        type="tel"
+        [(ngModel)]="to">
+      </ion-input>
+
+      <ion-textarea
+        label="SMS poruka"
+        label-placement="stacked"
+        placeholder="Unesite vašu poruku..."
+        [(ngModel)]="text"
+        rows="4">
+      </ion-textarea>
+
+      <ion-button
+        expand="block"
+        (click)="sendSms()">
+
+        Pošalji SMS
+
+        <ion-icon
+          slot="end"
+          name="send-outline">
+        </ion-icon>
+
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- SMS ACTIVITY LOG -->
+
+  <ion-list-header>
+    <ion-label>Detaljan dnevnik aktivnosti</ion-label>
+  </ion-list-header>
+
+  <ion-list *ngIf="logs.length > 0">
+
+    <ion-item *ngFor="let log of logs">
+
+      <ion-icon
+        [name]="log.type === 'sent' ? 'send-outline' : 'mail-outline'"
+        slot="start"
+        [color]="log.type === 'sent' ? 'primary' : 'success'">
+      </ion-icon>
+
+      <ion-label class="ion-text-wrap">
+
+        <h2>
+          {{ log.type === 'sent' ? 'SMS poslan' : 'SMS primljen' }}
+        </h2>
+
+        <p>{{ log.number }}</p>
+
+        <p>{{ log.text }}</p>
+
+        <p>
+          {{ log.timestamp | date:'dd.MM.yyyy HH:mm:ss' }}
+        </p>
+
+        <ion-note>
+          {{ log.status }}
+        </ion-note>
+
+      </ion-label>
+
+    </ion-item>
+
+  </ion-list>
+
+  <ion-text *ngIf="logs.length === 0" color="medium">
+    <p class="ion-text-center">
+      Nema SMS aktivnosti.
+    </p>
+  </ion-text>
+
+</ion-content>

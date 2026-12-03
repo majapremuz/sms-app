@@ -1,0 +1,29 @@
+
+.stat-box {
+  text-align: center;
+  padding: 12px 4px;
+  border-radius: 8px;
+  background: var(--ion-color-light);
+  height: 100%;
+}
+
+.stat-box ion-icon {
+  font-size: 26px;
+}
+
+.stat-box h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.stat-box p {
+  font-size: 13px;
+  color: var(--ion-color-medium);
+  margin: 0;
+}
+
+ion-card-title ion-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+}
